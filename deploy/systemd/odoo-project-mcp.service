@@ -17,16 +17,36 @@ RestartSec=3
 TimeoutStopSec=20
 UMask=0077
 
+# Sandbox. The process only reads its env file and users.json, talks HTTPS to
+# Odoo and listens on loopback; it needs no capabilities and writes nothing.
+# Check with: systemd-analyze security odoo-project-mcp
 NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
 PrivateDevices=true
 PrivateTmp=true
+PrivateUsers=true
 ProtectControlGroups=true
 ProtectHome=true
+ProtectHostname=true
+ProtectClock=true
+ProtectKernelLogs=true
 ProtectKernelModules=true
 ProtectKernelTunables=true
+ProtectProc=invisible
+ProcSubset=pid
 ProtectSystem=strict
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
 RestrictRealtime=true
+RestrictSUIDSGID=true
+RemoveIPC=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
 
 [Install]
 WantedBy=multi-user.target
